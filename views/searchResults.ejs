@@ -1,0 +1,16 @@
+<link rel="stylesheet" href="/styles.css">
+<h1>Search Results for "<%= search %>"</h1>
+
+<ul>
+  <% if (items.length === 0) { %>
+    <li>No items found</li>
+  <% } %>
+
+  <% items.forEach(item => { %>
+    <li>
+      <strong><%= item.name %></strong> - $<%= item.price %>
+    </li>
+  <% }) %>
+</ul>
+
+<a href="/categories">Back</a>

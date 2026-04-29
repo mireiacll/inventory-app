@@ -1,0 +1,39 @@
+<link rel="stylesheet" href="/styles.css">
+
+<div class="container">
+
+<h1>Categories</h1>
+
+<form method="GET" action="/categories">
+  <input type="text" name="search" placeholder="Search items..." />
+  <button type="submit">Search</button>
+</form>
+
+<ul>
+  <% categories.forEach(cat => { %>
+    <li>
+      <a href="/categories/<%= cat.id %>"><%= cat.name %></a>
+
+      <a href="/categories/<%= cat.id %>/edit">Edit</a>
+
+      <form action="/categories/<%= cat.id %>/delete" method="POST" style="display:inline;" onsubmit="return setPassword(this);">
+        <input type="hidden" name="password">
+        <button class="delete-btn">Delete</button>
+      </form>
+    </li>
+  <% }) %>
+</ul>
+
+<a href="/categories/new">Create Category</a>
+<a href="/items/new">Create Item</a>
+
+</div>
+
+<script>
+function setPassword(form) {
+  const password = prompt("Enter admin password:");
+  if (!password) return false;
+  form.querySelector('input[name="password"]').value = password;
+  return true;
+}
+</script>

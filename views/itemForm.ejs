@@ -1,0 +1,47 @@
+<link rel="stylesheet" href="/styles.css">
+<h1>Create Item</h1>
+
+<% if (errors && errors.length > 0) { %>
+  <ul>
+    <% errors.forEach(e => { %>
+      <li><%= e.msg %></li>
+    <% }) %>
+  </ul>
+<% } %>
+
+<form method="POST" action="/items/new" onsubmit="return setPassword(this)">
+  <input type="hidden" name="adminPassword">
+
+  <label>Name:</label>
+  <input type="text" name="name" required />
+
+  <label>Description:</label>
+  <input type="text" name="description" />
+
+  <label>Price:</label>
+  <input type="number" name="price" />
+
+  <label>Quantity:</label>
+  <input type="number" name="quantity" />
+
+  <label>Category:</label>
+  <select name="category_id">
+    <% categories.forEach(cat => { %>
+      <option value="<%= cat.id %>"><%= cat.name %></option>
+    <% }) %>
+  </select>
+
+  <button type="submit">Create</button>
+</form>
+
+<a href="/categories">Back</a>
+
+<script>
+function setPassword(form) {
+  const password = prompt("Enter admin password:");
+  if (!password) return false;
+
+  form.adminPassword.value = password;
+  return true;
+}
+</script>
